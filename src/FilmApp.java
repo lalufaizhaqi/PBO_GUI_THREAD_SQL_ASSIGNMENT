@@ -339,3 +339,4 @@ public class FilmApp extends JFrame {
         SwingUtilities.invokeLater(() -> new FilmApp().setVisible(true));
     }
 }
+//alhamdulillah selesai
