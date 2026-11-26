@@ -1,18 +1,20 @@
-## Getting Started
+![App Screenshot](screenshot.png)
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+# Movie List Management
 
-## Folder Structure
+A desktop application built with **Java Swing** for managing a movie collection. It provides CRUD (Create, Read, Update, Delete) operations, search functionality by title, director, or genre, as well as release year and movie rating management.
 
-The workspace contains two folders by default, where:
+### Thread Usage
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+Threads are used for database operations through the `runDb()` method. Operations such as loading, adding, updating, and deleting data run in a *background thread* (`db-film-worker`) to keep the user interface responsive and prevent freezing. Action buttons are temporarily disabled during execution, and `SwingUtilities.invokeLater()` is used to safely update the UI once the database task finishes.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+### SQL Usage
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+MySQL is used as the database to store movie information, with database connectivity handled through JDBC using `PreparedStatement` and database transactions (`commit` and `rollback`). The `schema.sql` file creates the `db_film` database and `film` table, as well as inserts some initial movie records.
 
-## Dependency Management
+### Technologies
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+* Java Swing
+* Java Threads
+* MySQL
+* JDBC
